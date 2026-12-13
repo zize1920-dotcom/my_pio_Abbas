@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السيرة الذاتية والمدونة | عباس خلف المعموري</title>
+
+    <style>
+        :root {
+            --main-color: #0f172a;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --muted-text: #64748b;
+            --border-color: #e2e8f0;
+            --radius: 14px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            min-height: 100vh;
+        }
+
+        /* ===== الشريط الجانبي ===== */
+        .sidebar {
+            background-color: var(--main-color);
+            color: #ffffff;
+            padding: 32px 20px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 12px;
+            border: 3px solid var(--accent-color);
+            background-color: #1e293b;
+            display: block;
+        }
+
+        .sidebar h2 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .job-title {
+            color: #93c5fd;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .contact {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius);
+            padding: 14px;
+            text-align: right;
+        }
+
+        .contact p {
+            font-size: 0.88rem;
+            margin: 8px 0;
+            word-break: break-word;
+        }
+
+        /* ===== المحتوى الرئيسي ===== */
+        .content {
+            padding: 36px;
+        }
+
+        section {
+            margin-bottom: 28px;
+        }
+
+        /* توسيط العناوين */
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            text-align: center;
+            color: var(--main-color);
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 999px;
+            margin: 6px auto 0;
+        }
+
+        .title-hint {
+            font-size: 0.88rem;
+            font-weight: normal;
+            color: var(--muted-text);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 22px;
+            border-radius: var(--radius);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+            text-align: center;
+        }
+
+        /* ===== المهارات ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            justify-items: center;
+        }
+
+        .skill {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.05rem;
+            text-decoration: none;
+            box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14);
+            transition: transform 0.25s ease;
+        }
+
+        .skill:hover {
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        .html {
+            background-color: #e34c26;
+            color: #ffffff;
+        }
+
+        .css {
+            background-color: #264de4;
+            color: #ffffff;
+        }
+
+        .js {
+            background-color: #f0db4f;
+            color: #111827;
+        }
+
+        .sql {
+            background-color: #0f766e;
+            color: #ffffff;
+        }
+
+        /* ===== بوكسات الاختيار السريع للكلية ===== */
+        .choice-boxes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .choice-box {
+            display: block;
+            text-decoration: none;
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+            border: 2px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 24px;
+            color: var(--main-color);
+            text-align: center;
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .choice-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.14);
+        }
+
+        .choice-box h4 {
+            font-size: 1.12rem;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+
+        .choice-box p {
+            font-size: 0.93rem;
+            color: var(--text-color);
+            margin-bottom: 12px;
+        }
+
+        .choice-box span {
+            font-size: 0.88rem;
+            font-weight: bold;
+            color: var(--accent-hover);
+        }
+
+        /* ===== الأزرار والروابط ===== */
+        .btn-youtube {
+            display: inline-block;
+            margin-top: 12px;
+            background-color: #dc2626;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 24px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.25s ease;
+        }
+
+        .btn-youtube:hover {
+            background-color: #b91c1c;
+        }
+
+        .back-top {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 0.88rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-top:hover {
+            text-decoration: underline;
+        }
+
+        .muted {
+            color: var(--muted-text);
+            font-size: 0.9rem;
+        }
+
+        /* ===== المواد الدراسية ===== */
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            text-align: right;
+        }
+
+        .subject-item {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--accent-color);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .subject-item h4 {
+            color: var(--main-color);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .subject-item p {
+            color: var(--text-color);
+            font-size: 0.92rem;
+        }
+
+        /* ===== الحسابات ===== */
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .fb-link {
+            color: #ffffff;
+            background-color: #1877f2;
+        }
+
+        .fb-link:hover {
+            background-color: #166fe5;
+        }
+
+        .insta-link {
+            color: #ffffff;
+            background-color: #ea580c;
+        }
+
+        .insta-link:hover {
+            background-color: #c2410c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--muted-text);
+            font-size: 0.88rem;
+        }
+
+        /* ===== التجاوب مع الشاشات ===== */
+        @media (max-width: 900px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .choice-boxes,
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+            <img src="abbas2004.jpg" alt="صورة عباس خلف المعموري" class="profile-img"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232563eb%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Tahoma, sans-serif%22 font-size=%2242%22 font-weight=%22bold%22 fill=%22%23ffffff%22>ع</text></svg>';">
+            <h2>عباس خلف المعموري</h2>
+            <p class="job-title">طالب تكنولوجيا المعلومات</p>
+
+            <div class="contact">
+                <p>📧 abbas.kh44@email.com</p>
+                <p>📞 07735871413</p>
+                <p>📍 بابل، العراق</p>
+            </div>
+        </aside>
+
+        <main class="content">
+
+            <section>
+                <h3 class="section-title">نبذة عني</h3>
+                <div class="card">
+                    <p>
+                        طالب في كلية تكنولوجيا المعلومات، مهتم بتطوير الويب وبناء واجهات حديثة
+                        باستخدام HTML و CSS وأسعى لتطوير مهاراتي البرمجية باستمرار.
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title">
+                    المهارات <span class="title-hint">(انقر على المادة للتوضيح)</span>
+                </h3>
+                <div class="card">
+                    <div class="skills-grid">
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank"
+                            class="skill html">HTML</a>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank"
+                            class="skill css">CSS</a>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank"
+                            class="skill js">JS</a>
+                        <a href="https://www.w3schools.com/sql/" target="_blank" class="skill sql">SQL</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="college-portal">
+                <h3 class="section-title">كلية تكنولوجيا المعلومات — اختر القسم</h3>
+                <div class="choice-boxes">
+                    <a href="#college-info" class="choice-box">
+                        <h4>معلومات حول الكلية</h4>
+                        <p>تعرف على طبيعة الدراسة في كلية تكنولوجيا المعلومات وأقسامها ومجالاتها العملية.</p>
+                        <span>الانتقال إلى معلومات الكلية ←</span>
+                    </a>
+
+                    <a href="#college-subjects" class="choice-box">
+                        <h4>المواد الدراسية في الكلية</h4>
+                        <p>استعرض أبرز المواد التي ندرسها في الكلية مع نبذة واضحة عن محتوى كل مادة.</p>
+                        <span>الانتقال إلى المواد الدراسية ←</span>
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title">الخبرات</h3>
+                <div class="card">
+                    <h4>تدريب تطوير الويب</h4>
+                    <p class="muted">2024</p>
+                    <p>تدريب عملي على تصميم صفحات ويب متجاوبة.</p>
+                    <a href="https://youtu.be/WSG6Cjc8b3M" target="_blank" class="btn-youtube">
+                        مشاهدة التدريب على YouTube
+                    </a>
+                </div>
+            </section>
+
+            <section id="college-info">
+                <h3 class="section-title">معلومات عامة حول كلية تكنولوجيا المعلومات</h3>
+                <div class="card">
+                    <p>
+                        تُعنى كلية تكنولوجيا المعلومات بإعداد كوادر تقنية قادرة على تصميم وتطوير وإدارة
+                        الأنظمة البرمجية وشبكات الحاسوب وقواعد البيانات وتأمين المعلومات. تجمع الدراسة
+                        بين الأسس النظرية والتطبيق العملي، وتغطي مجالات مهمة مثل شبكات المعلومات،
+                        البرمجة، هندسة البرمجيات، قواعد البيانات، وأمن المعلومات، مما يؤهل الطلبة للعمل
+                        في تطوير الويب والأنظمة وإدارة البنى التحتية التقنية وحل المشكلات البرمجية
+                        والشبكية بأسلوب منهجي.
+                    </p>
+                    <a href="#college-portal" class="back-top">↑ العودة إلى اختيارات الكلية</a>
+                </div>
+            </section>
+
+            <section id="college-subjects">
+                <h3 class="section-title">المواد الدراسية في كلية تكنولوجيا المعلومات</h3>
+                <div class="card">
+                    <div class="subjects-grid">
+                        <div class="subject-item">
+                            <h4>شبكات الحاسوب</h4>
+                            <p>
+                                تتناول كيفية ربط الأجهزة وتبادل البيانات عبر الشبكات، وفهم الطبقات الشبكية،
+                                وعنونة IP، والتوجيه، وبروتوكولات الاتصال، واختبار أداء الشبكات ومحاكاتها.
+                            </p>
+                        </div>
+
+                        <div class="subject-item">
+                            <h4>البرمجة وهياكل البيانات</h4>
+                            <p>
+                                تركز على كتابة الخوارزميات وبناء البرامج باستخدام مفاهيم البرمجة والبرمجة
+                                الكائنية، وتنظيم البيانات بكفاءة مثل القوائم والأشجار والبحث والفرز لتحسين
+                                أداء البرامج.
+                            </p>
+                        </div>
+
+                        <div class="subject-item">
+                            <h4>قواعد البيانات</h4>
+                            <p>
+                                تبحث في تصميم الجداول والعلاقات بين البيانات، وتطبيق قواعد التسوية لضمان
+                                سلامة المعلومات، وكتابة استعلامات SQL لإدخال البيانات واسترجاعها وتحديثها
+                                وإدارتها.
+                            </p>
+                        </div>
+
+                        <div class="subject-item">
+                            <h4>أنظمة التشغيل</h4>
+                            <p>
+                                تشرح كيفية إدارة موارد الحاسوب من قبل النظام، مثل جدولة المعالج، وإدارة
+                                الذاكرة، ونظام الملفات، والتزامن بين العمليات لضمان استقرار وكفاءة التشغيل.
+                            </p>
+                        </div>
+
+                        <div class="subject-item">
+                            <h4>تطوير تطبيقات الويب</h4>
+                            <p>
+                                تغطي بناء واجهات المواقع وتنسيقها وتفاعلها مع المستخدم، وفهم آلية عمل
+                                الطلبات والاستجابات، وربط الصفحات بالمنطق البرمجي وقواعد البيانات.
+                            </p>
+                        </div>
+
+                        <div class="subject-item">
+                            <h4>أمن المعلومات</h4>
+                            <p>
+                                تركز على حماية البيانات والأنظمة من الوصول غير المصرح به والثغرات، وتغطي
+                                أساسيات التشفير، والتحقق من الهوية، وأمن الشبكات والتطبيقات.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="#college-portal" class="back-top">↑ العودة إلى اختيارات الكلية</a>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title">التعليم</h3>
+                <div class="card">
+                    <h4>بكالوريوس تكنولوجيا المعلومات</h4>
+                    <p class="muted">جامعة بابل</p>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="section-title">الحسابات والتواصل</h3>
+                <div class="card">
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1ACEv6ufsz/?mibextid=wwXIfr" target="_blank"
+                            class="fb-link">Facebook</a>
+                        <a href="https://www.instagram.com/ax_4k?evlk=MXU3cjF4YmVqbGR5cg%3D%3D&utm_source=qr"
+                            target="_blank" class="insta-link">Instagram</a>
+                    </div>
+                </div>
+            </section>
+
+            <footer>
+                © 2026 — مدونه شخصيه
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
